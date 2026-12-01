@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import NoteCard from './NoteCard.jsx'
 
 const startingNotes = [
@@ -26,17 +26,18 @@ function Notes() {
   })
 
   const [search, setSearch] = useState('')
+  const titleRef = useRef(null)
 
   useEffect(() => {
-  localStorage.setItem('notes', JSON.stringify(notes))
-}, [notes])
+    localStorage.setItem('notes', JSON.stringify(notes))
+  }, [notes])
 
-useEffect(() => {
-  const id = setTimeout(() => {
-    localStorage.setItem('draft', JSON.stringify(form))
-  }, 1000)
-  return () => clearTimeout(id)
-}, [form])
+  useEffect(() => {
+    const id = setTimeout(() => {
+      localStorage.setItem('draft', JSON.stringify(form))
+    }, 1000)
+    return () => clearTimeout(id)
+  }, [form])
 
   const handleFormChange = (e) => {
     const { name, value } = e.target
@@ -61,6 +62,7 @@ useEffect(() => {
 
     setNotes((prevNotes) => [...prevNotes, newNote])
     setForm({ title: '', body: '' })
+    titleRef.current.focus()
   }
 
   const handleDeleteNote = (idToDelete) => {
@@ -96,6 +98,7 @@ useEffect(() => {
             NEW NOTE
           </p>
           <input
+            ref={titleRef}
             name="title"
             value={form.title}
             onChange={handleFormChange}
