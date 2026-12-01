@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import NoteCard from './NoteCard.jsx'
 
 function Notes() {
@@ -20,8 +20,11 @@ function Notes() {
     body: '',
   })
 
-  // Step 8: Search state
   const [search, setSearch] = useState('')
+
+  useEffect(() => {
+    localStorage.setItem('notes', JSON.stringify(notes))
+  }, [notes])
 
   const handleFormChange = (e) => {
     const { name, value } = e.target
