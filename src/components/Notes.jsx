@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, useMemo } from 'react'
 import NoteCard from './NoteCard.jsx'
 
 const startingNotes = [
@@ -70,9 +70,13 @@ function Notes() {
   }
 
   // Step 8: Derived filtered notes list (case-insensitive title search)
-  const filteredNotes = notes.filter((note) =>
+  const filteredNotes = useMemo(() => {
+  return notes.filter((note) =>
     note.title.toLowerCase().includes(search.toLowerCase())
   )
+}, [notes, search])
+
+
 
   return (
     <div className="grid min-h-screen grid-cols-[420px_1fr]">
